@@ -1,0 +1,10 @@
+**/.git/**
+**/.vscode/**
+**/node_modules/**
+**/src/**
+**/test/**
+**/*.ts
+**/*.map
+package-lock.json
+tsconfig.json
+vitest.config.ts

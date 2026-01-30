@@ -1,0 +1,91 @@
+{
+  "name": "vs-weather",
+  "displayName": "VS Weather",
+  "description": "Show current location and weather in the VS Code sidebar.",
+  "version": "0.0.2",
+  "publisher": "local",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourname/vs-weather"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "weather",
+    "forecast",
+    "sidebar",
+    "open-meteo",
+    "location"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:vsWeather.view",
+    "onCommand:vsWeather.refresh"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vsWeather.refresh",
+        "title": "VS Weather: Refresh"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vsWeather",
+          "title": "Weather",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "vsWeather": [
+        {
+          "id": "vsWeather.view",
+          "name": "Current Weather",
+          "type": "webview"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "VS Weather",
+      "properties": {
+        "vsWeather.units": {
+          "type": "string",
+          "enum": [
+            "c",
+            "f"
+          ],
+          "default": "c",
+          "description": "Temperature units: c = Celsius, f = Fahrenheit."
+        },
+        "vsWeather.refreshIntervalMinutes": {
+          "type": "number",
+          "default": 30,
+          "minimum": 5,
+          "description": "Auto-refresh interval in minutes."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.7.1",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.13",
+    "vitest": "^1.6.0"
+  }
+}
